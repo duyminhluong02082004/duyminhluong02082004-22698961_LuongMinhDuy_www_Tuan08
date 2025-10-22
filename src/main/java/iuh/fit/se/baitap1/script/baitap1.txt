@@ -1,0 +1,23 @@
+USE baitap1;
+
+-- Xóa bảng cũ nếu tồn tại
+DROP TABLE IF EXISTS employees;
+
+
+CREATE TABLE employees (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    first_name VARCHAR(100) NOT NULL,
+    last_name VARCHAR(100) NOT NULL,
+    gender VARCHAR(10) NOT NULL,
+    date_of_birth DATE NOT NULL,
+    email VARCHAR(150) NOT NULL,
+    phone_number VARCHAR(20),
+    address VARCHAR(255)
+);
+
+
+INSERT INTO employees (first_name, last_name, gender, date_of_birth, email, phone_number, address) VALUES
+('Minh', 'Duy', 'Male', '2002-07-15', 'duy@example.com', '0912345678', 'Ho Chi Minh City'),
+('Linh', 'Nguyen', 'Female', '1999-11-03', 'linh.nguyen@example.com', '0987654321', 'Hanoi'),
+('Phong', 'Tran', 'Male', '2000-01-10', 'phong.tran@example.com', '0905123456', 'Da Nang'),
+('Huong', 'Pham', 'Female', '2001-05-20', 'huong.pham@example.com', '0933555777', 'Can Tho');

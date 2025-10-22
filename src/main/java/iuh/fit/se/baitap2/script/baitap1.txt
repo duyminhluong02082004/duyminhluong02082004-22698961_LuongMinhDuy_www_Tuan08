@@ -1,0 +1,38 @@
+-- CREATE DATABASE (nếu chưa có)
+CREATE DATABASE IF NOT EXISTS quanlydienthoai CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE quanlydienthoai;
+
+-- Xóa cũ nếu cần
+DROP TABLE IF EXISTS dienthoai;
+DROP TABLE IF EXISTS nhacungcap;
+
+-- Bảng nhà cung cấp
+CREATE TABLE nhacungcap (
+  mancc INT AUTO_INCREMENT PRIMARY KEY,
+  tenncc VARCHAR(150) NOT NULL,
+  diachi VARCHAR(255),
+  sodienthoai VARCHAR(50)
+);
+
+-- Bảng điện thoại
+CREATE TABLE dienthoai (
+  madt INT AUTO_INCREMENT PRIMARY KEY,
+  tendt VARCHAR(200) NOT NULL,
+  namsanxuat INT NOT NULL,
+  cauhinh VARCHAR(255) NOT NULL,
+  mancc INT NOT NULL,
+  hinhanh VARCHAR(255),
+  FOREIGN KEY (mancc) REFERENCES nhacungcap(mancc) ON DELETE CASCADE
+);
+
+-- Dữ liệu mẫu cho NCC
+INSERT INTO nhacungcap (tenncc,diachi,sodienthoai) VALUES
+('Samsung VN','Hà Nội','024-123456'),
+('Apple VN','Hồ Chí Minh','028-987654'),
+('Xiaomi VN','Đà Nẵng','0236-111222');
+
+-- Dữ liệu mẫu cho điện thoại
+INSERT INTO dienthoai (tendt,namsanxuat,cauhinh,mancc,hinhanh) VALUES
+('Galaxy S21',2021,'RAM 8GB;ROM 128GB','1','galaxy_s21.jpg'),
+('iPhone 13',2021,'RAM 4GB;ROM 128GB','2','iphone13.jpg'),
+('Redmi Note 11',2022,'RAM 6GB;ROM 128GB','3','redmi_note11.jpg');
